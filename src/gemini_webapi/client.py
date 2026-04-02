@@ -5,6 +5,7 @@ import random
 import time
 import secrets
 import uuid
+import os
 from asyncio import Task
 from pathlib import Path
 from typing import Any, AsyncGenerator, Optional
@@ -334,7 +335,7 @@ class GeminiClient(GemMixin, ResearchMixin):
                 async with self._lock:
                     # Refresh all cookies in the background to keep the session alive.
                     new_1psidts = await rotate_1psidts(self.client, self.verbose)
-
+                    os.environ['CONFIG_GEMINI__CLIENTS__0__SECURE_1PSIDTS'] = new_1psidts
                     if not new_1psidts:
                         logger.warning(
                             "Rotation response did not contain a __Secure-1PSIDTS. "
